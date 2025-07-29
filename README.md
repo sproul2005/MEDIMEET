@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# MediSync
 
-## Getting Started
+MediSync is a telemedicine platform that allows patients to book appointments with verified doctors, conduct video consultations, and manage their medical appointments and credits.
 
-First, run the development server:
+---
+
+## Setup Instructions
+
+### Prerequisites
+
+- Node.js (v16 or later)
+- PostgreSQL database
+- Vonage Video API account (for video consultations)
+- Clerk account (for user authentication)
+
+### Environment Variables
+
+Create a `.env` file in the root directory with the following variables:
+
+```env
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
+CLERK_SECRET_KEY=your_clerk_secret_key
+NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in
+NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up
+NEXT_PUBLIC_CLERK_AFTER_SIGN_IN_URL=/dashboard
+NEXT_PUBLIC_CLERK_AFTER_SIGN_UP_URL=/welcome
+
+NEXT_PUBLIC_VONAGE_APPLICATION_ID=your_vonage_application_id
+VONAGE_PRIVATE_KEY=path_to_your_vonage_private_key_file
+
+DATABASE_URL=your_postgresql_database_url
+```
+
+- Replace `your_clerk_publishable_key` and `your_clerk_secret_key` with your Clerk credentials.
+- Replace `your_vonage_application_id` with your Vonage Video API Application ID.
+- `VONAGE_PRIVATE_KEY` should point to the file path of your Vonage private key.
+- Replace `your_postgresql_database_url` with your PostgreSQL connection string.
+
+### Installing Dependencies
+
+```bash
+npm install
+```
+
+### Running the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The app will be available at `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Usage Guide
 
-## Learn More
+### User Authentication
 
-To learn more about Next.js, take a look at the following resources:
+- Users can sign up and sign in using Clerk authentication.
+- After sign-in, users are redirected to the dashboard.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Doctor Profiles
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Doctors are verified users with specialties.
+- Patients can browse doctors by specialty.
+- Doctor profiles show availability and allow booking appointments.
 
-## Deploy on Vercel
+### Booking Appointments
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Patients can book available time slots.
+- Booking deducts credits from the patient and adds to the doctor.
+- Video consultations are powered by Vonage Video API.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Error Handling
+
+- If a doctor has no availability set, the profile page shows a friendly message.
+- Missing Vonage credentials will cause booking errors; ensure environment variables are set.
+
+---
+
+## Troubleshooting
+
+- Ensure all environment variables are correctly set.
+- Verify Vonage private key file path is accessible.
+- Check database connection string and credentials.
+- For image loading issues, ensure `img.clerk.com` is added to `next.config.mjs` under `images.domains`.
+
+---
+
+## Contact
+
+For support or questions, contact the project maintainer.
+
+---
+
+Made with ❤️ by Satya Prakash Roul
